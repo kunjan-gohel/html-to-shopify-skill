@@ -1,4 +1,4 @@
-# html-to-shopify — Claude skill
+# HTML to Shopify — Claude Skill
 
 Turn a static HTML/CSS/JS website (one page or the whole site) into a **fully dynamic Shopify Online Store 2.0 theme** with Claude, at senior Shopify developer standards.
 
