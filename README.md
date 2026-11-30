@@ -220,6 +220,7 @@ All scripts need Node 20 or newer and nothing else, except Playwright for the co
 | Validate a theme | `node html-to-shopify/scripts/validate-theme.mjs ./shopify` | schema and template errors and warnings. Exit code is 1 when there are errors. |
 | Pages + menus (dry run) | `node html-to-shopify/scripts/store-setup.mjs plan.json --store x.myshopify.com --dry-run` | what would be created or replaced |
 | Pages + menus (apply) | same without `--dry-run` | creates missing pages and creates or replaces menus. Safe to re-run. |
+| US locations map (SVG) | `node html-to-shopify/scripts/us-map-svg.mjs shopify/snippets/us-map.liquid` (first: `npm i d3-geo topojson-client topojson-simplify us-atlas` in a scratch folder) | vector state map snippet + pin projection coefficients |
 | Compare HTML vs Shopify | `node html-to-shopify/scripts/compare-render.cjs playwright file:///C:/my-project/html/index.html http://127.0.0.1:9292/ ./qa --browser msedge` | per-section diff, plus `./qa/*.png` screenshots |
 
 `plan.json` example:
@@ -256,7 +257,7 @@ html-to-shopify/
 ├── references/
 │   ├── cli-setup.md                 # Node, Shopify CLI install, login, theme dev/check/push/publish, store auth
 │   ├── schema-standards.md          # naming, which setting type to use, schema rules
-│   ├── section-patterns.md          # 15 copy-paste Liquid patterns (image fallback, blocks, menus, forms…)
+│   ├── section-patterns.md          # 16 copy-paste Liquid patterns (image fallback, blocks, menus, forms…)
 │   ├── templates-and-pages.md       # JSON templates, reusable sections, inner pages, blog
 │   ├── store-setup.md               # pages + menus plan, auth, GraphQL
 │   ├── qa-checklist.md              # what to measure before calling it done
@@ -265,7 +266,8 @@ html-to-shopify/
     ├── inventory.mjs                # analyse the HTML site
     ├── validate-theme.mjs           # validate schemas + JSON templates
     ├── store-setup.mjs              # create pages + menus (idempotent)
-    └── compare-render.cjs           # HTML vs Shopify render diff + screenshots
+    ├── compare-render.cjs           # HTML vs Shopify render diff + screenshots
+    └── us-map-svg.mjs               # vector US state map snippet for location finders
 ```
 
 ---

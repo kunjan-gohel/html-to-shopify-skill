@@ -29,6 +29,7 @@ Scripts in `scripts/` (Node ≥18, zero dependencies unless noted):
 | `validate-theme.mjs <theme-dir>` | Parses every `{% schema %}`, checks ids, types, defaults, `url` defaults, richtext `<p>`, block limits, and that every JSON template's blocks/settings exist in the section schema. Run after every batch of edits. |
 | `store-setup.mjs <plan.json>` | Creates/updates pages and menus via `shopify store execute` (idempotent). |
 | `compare-render.cjs <playwright> <old-url> <new-url> <out-dir> [--browser msedge]` | Full-page screenshots + per-section text/height/element/broken-image diff, desktop and mobile. |
+| `us-map-svg.mjs <snippet.liquid>` | When the design has a US "locations" map image: generates a vector state map snippet (clickable `data-state` paths, ~24 KB) with projection coefficients so location pins land exactly. Needs `d3-geo topojson-client topojson-simplify us-atlas` in a scratch folder. |
 
 ---
 

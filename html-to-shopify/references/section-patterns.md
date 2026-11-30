@@ -179,3 +179,25 @@ Extra fields: `name="contact[Field label]"` — they arrive in the store notific
   </div>
 {%- endif -%}{%- endfor -%}
 ```
+
+### 16. Location map: vector states + pins (replaces a map image)
+Generate the snippet once with `scripts/us-map-svg.mjs`, then:
+```liquid
+<div class="finder__map" data-finder-map style="--map-land: {{ section.settings.map_land_color }}; --map-border: {{ section.settings.map_border_color }};">
+  <div class="finder__canvas" data-finder-canvas>   {%- comment -%} svg + pins only, so pin % never include the popup {%- endcomment -%}
+    {%- render 'us-map', label: section.settings.map_label -%}
+    <div class="finder__pins" data-finder-pins role="group" aria-label="{{ section.settings.pins_label | escape }}"></div>
+  </div>
+  <article class="finder__popup" data-finder-popup aria-live="polite">…</article>
+</div>
+```
+```js
+const svg = map.querySelector('svg[data-proj]');
+const [a, b, c, d, e, f] = svg.dataset.proj.split(',').map(Number);
+const vb = svg.viewBox.baseVal;
+// raw Albers (USGS 29.5/45.5, origin 37.5N 96W) → X, Y  (see scripts/us-map-svg.mjs)
+const pct = (X, Y) => ({ x: (a * X + b * Y + c) / vb.width * 100, y: (d * X + e * Y + f) / vb.height * 100 });
+// pins = <button> per location at left/top %, state paths get .has-academies + click → focus that state
+```
+CSS: `.us-map__state { fill: var(--map-land); stroke: var(--map-border); vector-effect: non-scaling-stroke; }`.
+Location data: pull real lat/lng from the client's existing locator (often embedded JSON in the page) rather than geocoding.
