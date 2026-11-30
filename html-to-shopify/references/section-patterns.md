@@ -18,6 +18,7 @@ Each pattern keeps the original markup as the default output. Replace class name
 13. Native contact form
 14. Menu-driven nav with dropdowns
 15. Footer column from a menu
+16. Location map: vector states + pins
 
 ---
 
